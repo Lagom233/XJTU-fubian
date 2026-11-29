@@ -37,16 +37,23 @@ jobs:
           mkdir -p _site
           cp -R index.html manifest.webmanifest sw.js icons .nojekyll _site/
       - name: Upload site files
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          name: review-handbook-${{ github.run_attempt }}
       - name: Publish to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: review-handbook-${{ github.run_attempt }}
+
+  verify:
+    needs: publish
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Verify the public handbook
-        env:
-          SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 --max-time 15 "${SITE_URL%/}/" -o "$RUNNER_TEMP/handbook.html"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 --max-time 15 'https://lagom233.github.io/XJTU-fubian/' -o "$RUNNER_TEMP/handbook.html"
           grep -Fq '<title>复变研习室 · 复变函数与积分变换</title>' "$RUNNER_TEMP/handbook.html"
-          echo "Verified the public handbook at $SITE_URL"
+          echo 'Verified the public handbook at https://lagom233.github.io/XJTU-fubian/'
