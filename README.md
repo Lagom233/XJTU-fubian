@@ -4,6 +4,8 @@
 
 **[在线打开](https://lagom233.github.io/XJTU-fubian/)** · **[下载电脑版离线包](https://github.com/Lagom233/XJTU-fubian/archive/refs/heads/main.zip)**
 
+**[下载安卓 APK](https://github.com/Lagom233/XJTU-fubian/releases/latest)** · 安装 1.1.0 或更新版本后，App 打开时会自动检查 GitHub 上的复习内容。下载完成后可立即刷新或下次启动时查看，断网时仍可复习。应用本身有新版本时，可从 GitHub Releases 下载 APK 覆盖安装。
+
 ## 开始复习
 
 - **按章节学**：从「学习总览」进入对应章节。记公式用「公式速看」，想弄清适用条件和易错点就切到「详细精讲」。
