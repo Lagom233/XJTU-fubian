@@ -1,6 +1,6 @@
 const root = new URL(self.registration.scope);
 const cachePrefix = 'complex-review:' + root.pathname + ':';
-const cacheName = cachePrefix + '2425e4be4bf35fbf';
+const cacheName = cachePrefix + 'e28c2c3d0a133007';
 const home = new URL('index.html', root).href;
 const assets = ['index.html', 'manifest.webmanifest', 'icons/review-192.png', 'icons/review-512.png']
   .map(path => new URL(path, root).href);
